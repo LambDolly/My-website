@@ -17,3 +17,8 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/site-tests" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
       - name: Check both pages in Chrome
         run: NODE_PATH="$RUNNER_TEMP/site-tests/node_modules" node tests/render.cjs
+
+      - name: Install test WebKit
+        run: node "$RUNNER_TEMP/site-tests/node_modules/playwright-core/cli.js" install --with-deps webkit
+      - name: Check both pages in WebKit
+        run: NODE_PATH="$RUNNER_TEMP/site-tests/node_modules" ENGINE=webkit node tests/render.cjs

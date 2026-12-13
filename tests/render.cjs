@@ -39,6 +39,33 @@ async function check(browser,width,height,scale) {
     if (req.url().includes('-full.webp')) full.push(req.url());
     if (!req.url().startsWith(url+'/') && !req.url().startsWith('data:')) errors.push(req.url());
   });
+  // One cold phone-sized load per route, leaving the regular matrix unthrottled.
+  if (width === 430 && browser.browserType().name() === 'chromium') {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.setCacheDisabled', {cacheDisabled:true});
+    await cdp.send('Network.emulateNetworkConditions', {
+      offline:false, latency:80, downloadThroughput:1250000, uploadThroughput:250000
+    });
+    for (const file of ['index.html','aboutme.html']) {
+      await page.goto(url+'/'+file);
+      const result = await page.evaluate(async () => {
+        const visible = [...document.images].filter(img => img.getBoundingClientRect().top < innerHeight
+          && img.getBoundingClientRect().height > 0);
+        await Promise.all([document.fonts.ready,...visible.map(img=>img.decode())]);
+        await new Promise(done => requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
+        return {
+          visible:visible.length,
+          fcpMs:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
+          loadMs:performance.getEntriesByType('navigation')[0].loadEventEnd,
+          readyMs:Math.round(performance.now())
+        };
+      });
+      console.log('Limited network',file,JSON.stringify(result));
+    }
+    assert.equal(full.length,0);
+    await cdp.detach();
+  }
   await page.goto(url+'/index.html');
   await allReady(page);
   const layout = await page.evaluate(() => {
