@@ -1,50 +1,59 @@
+// Every card is also an ordinary link when scripts or native dialogs are unavailable.
+(() => {
+  'use strict';
+  const grid = document.querySelector('.gallery-grid');
+  const modal = document.getElementById('imageModal');
+  if (!grid || typeof modal?.showModal !== 'function') return;
+  const status = modal.querySelector('.status');
+  let displayed = modal.querySelector('img');
+  let trigger;
+  let version = 0;
 
-/* AI Tool Usage Declaration:
- * 1. Layout and Design:
- *    - Grid layout suggestions from Claude AI
- *    - Color scheme optimization from Copilot
- * 2. Animations and Effects:
- *    - Image mask effect from Copilot
- * 3. Code Integration:
- *    - Code structure optimized with AI assistance
- *    - All content and core functionality written by myself
- */
+  function notifyLayerChange() {
+    document.documentElement.classList.toggle('viewing', modal.open);
+    document.dispatchEvent(new Event('gallery-layer'));
+  }
+  grid.addEventListener('click', async event => {
+    const link = event.target.closest('a');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const thumb = link.querySelector('img');
+    const id = ++version;
+    trigger = link;
+    status.textContent = '';
+    displayed.alt = thumb.alt;
+    displayed.src = thumb.currentSrc || thumb.src;
+    if (!modal.open) modal.showModal();
+    notifyLayerChange();
 
-
-// The implementation of this feature refers to and learns from the code in the following links:
-// https://www.w3schools.com/howto/howto_css_image_modal.asp
-
-
-
-document.addEventListener('DOMContentLoaded', function() {
-    const modal = document.getElementById('imageModal');
-    const modalImg = document.getElementById('modalImage');
-    const closeBtn = document.getElementsByClassName('close')[0];
-    
-    // Add click event to all images
-    document.querySelectorAll('.gallery-grid img').forEach(img => {
-        img.addEventListener('click', function() {
-            modal.classList.add('active');
-            modalImg.src = this.src;
-        });
-    });
-    
-// Click the close button to close the modal box
-    closeBtn.addEventListener('click', function() {
-        modal.classList.remove('active');
-    });
-    
-    // Click the background of the modal box to close
-    modal.addEventListener('click', function(e) {
-        if (e.target === modal) {
-            modal.classList.remove('active');
-        }
-    });
-    
-    // ESC key to close the modal box
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            modal.classList.remove('active');
-        }
-    });
-});
+    // Keep the preview on screen until the selected full photograph is decoded.
+    const full = new Image();
+    full.className = 'modal-content';
+    full.alt = thumb.alt;
+    full.decoding = 'async';
+    full.src = link.href;
+    try {
+      await full.decode();
+      if (id !== version || !modal.open) return;
+      displayed.replaceWith(full);
+      displayed = full;
+    } catch {
+      if (id === version && modal.open) status.textContent = 'Full-size photo unavailable.';
+    }
+  });
+  modal.querySelector('.close').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', event => {
+    if (event.target === modal) modal.close();
+  });
+  // Escape is handled by <dialog>. Guard a queued close after a rapid reopen.
+  modal.addEventListener('close', () => {
+    if (modal.open) return;
+    ++version;
+    displayed.removeAttribute('src');
+    displayed.alt = '';
+    status.textContent = '';
+    notifyLayerChange();
+    trigger?.focus({ preventScroll: true });
+  });
+})();

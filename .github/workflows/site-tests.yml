@@ -1,0 +1,24 @@
+name: Website checks
+on:
+  push:
+    branches: [performance/website-optimization, main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: node --test tests/site.test.cjs
+      - name: Install the browser test runner outside the project
+        run: npm install --prefix "$RUNNER_TEMP/site-tests" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
+      - name: Check both pages in Chrome
+        run: NODE_PATH="$RUNNER_TEMP/site-tests/node_modules" node tests/render.cjs
+
+      - name: Install test WebKit
+        run: node "$RUNNER_TEMP/site-tests/node_modules/playwright-core/cli.js" install --with-deps webkit
+      - name: Check both pages in WebKit
+        run: NODE_PATH="$RUNNER_TEMP/site-tests/node_modules" ENGINE=webkit node tests/render.cjs

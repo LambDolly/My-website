@@ -1,0 +1,16 @@
+/* Custom pointer adapted from https://codepen.io/fuzionix/pen/PoRWVRg */
+.custom-pointer, .custom-pointer * { cursor: none !important; }
+.curzr-arrow-pointer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 2147483647;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.curzr-arrow-pointer svg { display: block; width: 100%; height: 100%; }
+.curzr-arrow-pointer path { shape-rendering: geometricPrecision; }
+.curzr-arrow-pointer.invert .inner { fill: #111920; }
+.curzr-arrow-pointer.invert .outer { fill: white; }

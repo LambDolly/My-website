@@ -1,81 +1,92 @@
 <!DOCTYPE html>
-<!-- AI Tool Usage Declaration:
- * 1. Layout and Design:
- *    - Grid layout suggestions from Claude AI
- *    - Gallery layout optimization from Copilot
- * 2. Animations and Effects:
- *    - Image hover effects from Copilot
- * 3. Code Integration:
- *    - Code structure optimized with AI assistance
- *    - All content and core functionality written by myself
-*/* Important Notice!!! */
-/* ！Reference declaration! All mouse style code sources: https://codepen.io/fuzionix/pen/PoRWVRg */
-/* Modify part of the code for my own use */
- -->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
-    <title>𝐋𝐚𝐦𝐛 𝐃𝐨𝐥𝐥𝐲</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/about me.css">
-    <link rel="stylesheet" href="Mouse/Mstyle.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="A selection of twelve photographs by Hong Yang Zhao.">
+  <title>𝐋𝐚𝐦𝐛 𝐃𝐨𝐥𝐥𝐲</title>
+  <link rel="icon" href="assets/images/lamb.png">
+  <link rel="preload" as="font" href="assets/fonts/edu.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <script defer src="js/core.js"></script>
+  <script defer src="js/cursor.js"></script>
+  <script defer src="js/gallery.js"></script>
 </head>
-
-<body>
-<!-- Navigation Bar -->
-    <nav>
-        <div class="logo-container">
-            <a href="index.html" class="logo">My photographs</a>
-        </div>
-    </nav>
-
-
-    
-  <!-- Gallery Area -->
-    <section class="gallery-section">
-        <div class="gallery-grid">
-            <img src="image/花.JPG" alt="Photo 1">
-            <img src="image/海鸥.JPG" alt="Photo 2">
-            <img src="image/波士顿教堂.JPG" alt="Photo 3">
-            <img src="image/海.jpg" alt="Photo 4">
-            <img src="image/BUbeach.jpg" alt="Photo 5">
-            <img src="image/IMG_3130.JPG" alt="Photo 6">
-            <img src="image/IMG_3860.JPG" alt="Photo 7">
-            <img src="image/_L0A5812-已增强-降噪.jpg" alt="Photo 10">
-            <img src="image/IMG_9378.JPG" alt="Photo 8">
-            <img src="image/IMG_9386.JPG" alt="Photo 9">
-            <img src="image/秋天.jpeg" alt="Photo 11">
-            <img src="image/红叶.jpeg" alt="Photo 12">
-        </div>
-    </section>
-
-<!-- Footer area -->
-    <div class="bottom-footer">
-        <p><i class="far fa-copyright"></i>Made by <strong>𝐋𝐚𝐦𝐛 𝐃𝐨𝐥𝐥𝐲</strong></p>
-        <p><a href="https://www.bu.edu" target="_blank" class="bu-link" id="buLink">Boston University</a></p>
-        <p>55 Brighton Ave, Boston, MA 02134</p>
+<body class="gallery">
+  <nav aria-label="Main">
+    <div class="logo-container">
+      <a href="index.html" class="logo" aria-label="My photographs, back to home">My photographs</a>
     </div>
+  </nav>
+  <main class="gallery-section" aria-label="My photographs">
+    <div class="gallery-grid">
+      <a href="assets/gallery/01-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/01.webp" srcset="assets/gallery/01@2x.webp 2x" width="384" height="683"
+             fetchpriority="high" decoding="async" alt="Pink and cream roses in a bouquet">
+      </a>
+      <a href="assets/gallery/02-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/02.webp" srcset="assets/gallery/02@2x.webp 2x" width="384" height="683"
+             loading="eager" decoding="async" alt="Seagulls over a rocky shoreline">
+      </a>
+      <a href="assets/gallery/03-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/03.webp" srcset="assets/gallery/03@2x.webp 2x" width="384" height="832"
+             loading="eager" decoding="async" alt="Illuminated stone church against the night sky">
+      </a>
+      <a href="assets/gallery/04-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/04.webp" srcset="assets/gallery/04@2x.webp 2x" width="384" height="566"
+             loading="eager" decoding="async" alt="Blue waves breaking against dark rocks">
+      </a>
+      <a href="assets/gallery/05-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/05.webp" srcset="assets/gallery/05@2x.webp 2x" width="384" height="480"
+             loading="lazy" decoding="async" alt="Waterfront at dusk near Boston University">
+      </a>
+      <a href="assets/gallery/06-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/06.webp" srcset="assets/gallery/06@2x.webp 2x" width="384" height="576"
+             loading="lazy" decoding="async" alt="Snow-covered peaks beneath a pale blue sky">
+      </a>
+      <a href="assets/gallery/07-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/07.webp" srcset="assets/gallery/07@2x.webp 2x" width="456" height="304"
+             loading="lazy" decoding="async" alt="Sunlight and clouds over green hills">
+      </a>
+      <a href="assets/gallery/08-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/08.webp" srcset="assets/gallery/08@2x.webp 2x" width="384" height="683"
+             loading="lazy" decoding="async" alt="A flame inside a dark lantern">
+      </a>
+      <a href="assets/gallery/09-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/09.webp" srcset="assets/gallery/09@2x.webp 2x" width="455" height="304"
+             loading="lazy" decoding="async" alt="Palace roofs beyond a white stone balustrade">
+      </a>
+      <a href="assets/gallery/10-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/10.webp" srcset="assets/gallery/10@2x.webp 2x" width="455" height="304"
+             loading="lazy" decoding="async" alt="A tiled roof above a red courtyard wall">
+      </a>
+      <a href="assets/gallery/11-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/11.webp" srcset="assets/gallery/11@2x.webp 2x" width="384" height="576"
+             loading="lazy" decoding="async" alt="A cabin framed by autumn trees">
+      </a>
+      <a href="assets/gallery/12-full.webp" aria-haspopup="dialog">
+        <img src="assets/gallery/12.webp" srcset="assets/gallery/12@2x.webp 2x" width="384" height="576"
+             loading="lazy" decoding="async" alt="Red and orange trees beside a hillside path">
+      </a>
+    </div>
+  </main>
 
-<!-- Script reference tag -->
-    <script src="js/script.js"></script>
-    <script type="text/javascript" src="Mouse/Mscript.js"></script>
-    <script src="js/aboutme.js"></script>
-    <script src="js/gallery.js"></script>
+  <footer class="bottom-footer">
+    <p><svg class="icon icon-copyright" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.3 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path fill="currentColor" d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 448c-110.532 0-200-89.451-200-200 0-110.531 89.451-200 200-200 110.532 0 200 89.451 200 200 0 110.532-89.451 200-200 200zm107.351-101.064c-9.614 9.712-45.53 41.396-104.065 41.396-82.43 0-140.484-61.425-140.484-141.567 0-79.152 60.275-139.401 139.762-139.401 55.531 0 88.738 26.62 97.593 34.779a11.965 11.965 0 0 1 1.936 15.322l-18.155 28.113c-3.841 5.95-11.966 7.282-17.499 2.921-8.595-6.776-31.814-22.538-61.708-22.538-48.303 0-77.916 35.33-77.916 80.082 0 41.589 26.888 83.692 78.277 83.692 32.657 0 56.843-19.039 65.726-27.225 5.27-4.857 13.596-4.039 17.82 1.738l19.865 27.17a11.947 11.947 0 0 1-1.152 15.518z"/></svg>Made by <strong>𝐋𝐚𝐦𝐛 𝐃𝐨𝐥𝐥𝐲</strong></p>
+    <p><a href="https://www.bu.edu" target="_blank" rel="noopener" class="bu-link" id="buLink">Boston University</a></p>
+    <p>Allston, Boston, MA 02134</p>
+  </footer>
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top" disabled>
+    <svg class="icon icon-arrow-up" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.3 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path fill="currentColor" d="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z"/></svg>
+  </button>
 
-<!-- One-click return to the top -->
-    <button id="backToTop" class="back-to-top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-<!-- 在body末尾添加 -->
-<div id="imageModal" class="modal">
-    <span class="close">&times;</span>
-    <img class="modal-content" id="modalImage">
-</div>
-
+  <dialog id="imageModal" aria-label="Enlarged photograph">
+    <button type="button" class="close" aria-label="Close photograph" autofocus>&times;</button>
+    <img class="modal-content" alt="">
+    <p class="status" role="status"></p>
+  </dialog>
 </body>
 </html>
-
