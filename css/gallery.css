@@ -1,0 +1,76 @@
+.gallery nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 0;
+}
+.logo-container { height: 53px; display: flex; align-items: center; }
+.gallery-section { padding: 2rem; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 1rem;
+  margin: 2rem auto;
+  max-width: 1200px;
+}
+.gallery-grid a { display: block; min-width: 0; border-radius: 18px; color: white; }
+.gallery-grid img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: transform .3s ease;
+}
+.gallery-grid img:hover { transform: scale(1.05); }
+html.viewing { overflow: hidden; }
+#imageModal {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  color: white;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+#imageModal[open] { display: flex; justify-content: center; align-items: center; }
+#imageModal::backdrop { background: rgba(0, 0, 0, .9); }
+.modal-content {
+  display: block;
+  max-width: 90%;
+  max-height: 90vh;
+  max-height: 90dvh;
+  object-fit: contain;
+  cursor: default;
+}
+.close {
+  position: absolute;
+  z-index: 1;
+  top: max(15px, env(safe-area-inset-top));
+  right: max(35px, env(safe-area-inset-right));
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  background: none;
+  color: var(--yellow);
+  font: bold 40px/1 sans-serif;
+  cursor: pointer;
+}
+.status { position: absolute; bottom: 10px; margin: 0; }
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: .8rem; }
+  .gallery-grid img { height: 200px; }
+  .modal-content { max-width: 95%; }
+}
+@media (max-width: 480px) {
+  .gallery nav .logo { font-size: clamp(22px, 7vw, 30px); padding-inline: 1rem; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .close { top: max(10px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); font-size: 30px; }
+}
