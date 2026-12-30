@@ -1,8 +1,5 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高德导航</title></head><body style="font-family:-apple-system,sans-serif;text-align:center;padding:60px 24px"><h2 id="name">郑州东站</h2><p id="addr">心怡路199号</p><p><a id="btn" href="#" style="display:inline-block;padding:16px 32px;background:#1677ff;color:#fff;border-radius:12px;text-decoration:none;font-weight:700;font-size:18px">打开高德 App 导航</a></p><script>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> </title></head><body style="margin:0;background:#fff"><script>
 var p=new URLSearchParams(location.hash.slice(1));
-var name=p.get('name')||'郑州东站',addr=p.get('addr')||'心怡路199号',lat=p.get('lat')||'34.759081',lon=p.get('lon')||'113.779558';
-document.getElementById('name').textContent=name;document.getElementById('addr').textContent=addr;
-var url='iosamap://navi?sourceApplication=Muse&poiname='+encodeURIComponent(name)+'&lat='+lat+'&lon='+lon+'&dev=1&style=2';
-document.getElementById('btn').href=url;
-setTimeout(function(){location.href=url;},300);
+var name=p.get('name')||'郑州东站',lat=p.get('lat')||'34.759081',lon=p.get('lon')||'113.779558';
+location.href='iosamap://navi?sourceApplication=Muse&poiname='+encodeURIComponent(name)+'&lat='+lat+'&lon='+lon+'&dev=1&style=2';
 </script></body></html>
